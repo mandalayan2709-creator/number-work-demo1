@@ -1,170 +1,111 @@
-const API =
-    "https://number-work-project.onrender.com";
-
+const API_BASE = "https://number-work-demo1.onrender.com";
 
 // =====================================
 // SIGN UP
 // =====================================
 
-const signupForm =
-    document.getElementById(
-        "signupForm"
-    );
-
+const signupForm = document.getElementById("signupForm");
 
 if (signupForm) {
 
-    signupForm.addEventListener(
-        "submit",
-        async function (e) {
+    signupForm.addEventListener("submit", async function (e) {
 
-            e.preventDefault();
+        e.preventDefault();
 
+        const name =
+            document.getElementById("signupName").value.trim();
 
-            const name =
-                document.getElementById(
-                    "signupName"
-                ).value.trim();
+        const email =
+            document.getElementById("signupEmail").value.trim().toLowerCase();
 
+        const phone =
+            document.getElementById("signupPhone").value.trim();
 
-            const email =
-                document.getElementById(
-                    "signupEmail"
-                ).value.trim()
-                .toLowerCase();
+        const password =
+            document.getElementById("signupPassword").value;
 
+        const referralInput =
+            document.getElementById("referralCode");
 
-            const phone =
-                document.getElementById(
-                    "signupPhone"
-                ).value.trim();
+        const referralCode =
+            referralInput ? referralInput.value.trim() : "";
 
+        const message =
+            document.getElementById("signupMessage");
 
-            const password =
-                document.getElementById(
-                    "signupPassword"
-                ).value;
+        if (!email && !phone) {
 
+            message.className = "error";
+            message.innerText = "Enter Gmail or phone number.";
+            return;
 
-            const referralCode =
-                document.getElementById(
-                    "referralCode"
-                ).value.trim();
+        }
 
+        if (referralCode && !/^\d{5}$/.test(referralCode)) {
 
-            const message =
-                document.getElementById(
-                    "signupMessage"
-                );
+            message.className = "error";
+            message.innerText = "Referral code must be 5 digits.";
+            return;
 
+        }
 
-            if (
-                !email &&
-                !phone
-            ) {
+        try {
 
-                message.className =
-                    "error";
+            const response = await fetch(
+                API_BASE + "/api/signup",
+                {
+                    method: "POST",
 
-                message.innerText =
-                    "Enter Gmail or phone number.";
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
 
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        phone,
+                        password,
+                        referralCode
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!data.success) {
+
+                message.className = "error";
+                message.innerText = data.message;
                 return;
 
             }
 
+            localStorage.setItem(
+                "userId",
+                data.user.id
+            );
 
-            try {
+            message.className = "success";
+            message.innerText =
+                "✅ Account created successfully!";
 
-                const response =
-                    await fetch(
-                        API +
-                        "/api/signup",
-                        {
+            setTimeout(() => {
 
-                            method:
-                                "POST",
+                window.location.href = "login.html";
 
-                            headers: {
-                                "Content-Type":
-                                    "application/json"
-                            },
+            }, 1000);
 
-                            body:
-                                JSON.stringify({
+        } catch (error) {
 
-                                    name,
+            console.error(error);
 
-                                    email,
-
-                                    phone,
-
-                                    password,
-
-                                    referralCode
-
-                                })
-
-                        }
-                    );
-
-
-                const data =
-                    await response.json();
-
-
-                if (!data.success) {
-
-                    message.className =
-                        "error";
-
-                    message.innerText =
-                        data.message;
-
-                    return;
-
-                }
-
-
-                localStorage.setItem(
-                    "userId",
-                    data.user.id
-                );
-
-
-                message.className =
-                    "success";
-
-                message.innerText =
-                    "✅ Account created successfully!";
-
-
-                setTimeout(
-                    () => {
-
-                        window.location.href =
-                            "login.html";
-
-                    },
-                    1000
-                );
-
-            }
-
-            catch (error) {
-
-                console.error(error);
-
-                message.className =
-                    "error";
-
-                message.innerText =
-                    "Server connection failed.";
-
-            }
+            message.className = "error";
+            message.innerText =
+                "Server connection failed.";
 
         }
-    );
+
+    });
 
 }
 
@@ -174,129 +115,83 @@ if (signupForm) {
 // =====================================
 
 const loginForm =
-    document.getElementById(
-        "loginForm"
-    );
-
+    document.getElementById("loginForm");
 
 if (loginForm) {
 
-    loginForm.addEventListener(
-        "submit",
-        async function (e) {
+    loginForm.addEventListener("submit", async function (e) {
 
-            e.preventDefault();
+        e.preventDefault();
 
+        const login =
+            document.getElementById("loginId").value.trim();
 
-            const login =
-                document.getElementById(
-                    "loginId"
-                ).value.trim();
+        const password =
+            document.getElementById("loginPassword").value;
 
+        const message =
+            document.getElementById("loginMessage");
 
-            const password =
-                document.getElementById(
-                    "loginPassword"
-                ).value;
+        try {
 
+            const response = await fetch(
+                API_BASE + "/api/login",
+                {
+                    method: "POST",
 
-            const message =
-                document.getElementById(
-                    "loginMessage"
-                );
-
-
-            try {
-
-                const response =
-                    await fetch(
-                        API +
-                        "/api/login",
-                        {
-
-                            method:
-                                "POST",
-
-                            headers: {
-                                "Content-Type":
-                                    "application/json"
-                            },
-
-                            body:
-                                JSON.stringify({
-
-                                    login,
-
-                                    password
-
-                                })
-
-                        }
-                    );
-
-
-                const data =
-                    await response.json();
-
-
-                if (!data.success) {
-
-                    message.className =
-                        "error";
-
-                    message.innerText =
-                        "❌ " +
-                        data.message;
-
-                    return;
-
-                }
-
-
-                localStorage.setItem(
-                    "userId",
-                    data.user.id
-                );
-
-
-                localStorage.setItem(
-                    "loggedIn",
-                    "true"
-                );
-
-
-                message.className =
-                    "success";
-
-                message.innerText =
-                    "✅ Login successful!";
-
-
-                setTimeout(
-                    () => {
-
-                        window.location.href =
-                            "index.html";
-
+                    headers: {
+                        "Content-Type": "application/json"
                     },
-                    700
-                );
 
-            }
+                    body: JSON.stringify({
+                        login,
+                        password
+                    })
+                }
+            );
 
-            catch (error) {
+            const data = await response.json();
 
-                console.error(error);
+            if (!data.success) {
 
-                message.className =
-                    "error";
-
+                message.className = "error";
                 message.innerText =
-                    "Server connection failed.";
+                    "❌ " + data.message;
+
+                return;
 
             }
+
+            localStorage.setItem(
+                "userId",
+                data.user.id
+            );
+
+            localStorage.setItem(
+                "loggedIn",
+                "true"
+            );
+
+            message.className = "success";
+            message.innerText =
+                "✅ Login successful!";
+
+            setTimeout(() => {
+
+                window.location.href = "index.html";
+
+            }, 700);
+
+        } catch (error) {
+
+            console.error(error);
+
+            message.className = "error";
+            message.innerText =
+                "Server connection failed.";
 
         }
-    );
+
+    });
 
 }
