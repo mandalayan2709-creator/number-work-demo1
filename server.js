@@ -1520,21 +1520,11 @@ app.get(
 // HEALTH CHECK
 // =====================================
 
-app.get(
-    "/",
-    (req, res) => {
+app.use(express.static(path.join(__dirname, "public")));
 
-        res.json({
-
-            success: true,
-
-            message:
-                "Number Work demo server is online."
-
-        });
-
-    }
-);
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "public", "index.html"));
+});
 
 
 // =====================================
