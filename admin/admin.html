@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>Number Work - Admin</title>
+
+<style>
+
+body {
+    font-family: Arial;
+    background: #f3f4f6;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #0001;
+}
+
+.request {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-top: 10px;
+    border-radius: 10px;
+    background: #fafafa;
+}
+
+button {
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 8px;
+    color: white;
+    background: #111827;
+    cursor: pointer;
+    margin-right: 5px;
+    margin-top: 8px;
+}
+
+.reject {
+    background: #b00020;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔐 Number Work Admin</h1>
+
+
+<div class="card">
+
+<h2>Admin Login</h2>
+
+<input
+    id="adminKey"
+    type="password"
+    placeholder="Admin Key"
+>
+
+<button onclick="saveAdminKey()">
+    Login
+</button>
+
+<p id="adminMessage"></p>
+
+</div>
+
+
+<div class="card">
+
+<h2>📊 Summary</h2>
+
+<div id="summary">
+    Login first.
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2>🔐 Verification Requests</h2>
+
+<div id="verifications">
+    Login first.
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2>💸 Withdrawal Requests</h2>
+
+<div id="withdrawals">
+    Login first.
+</div>
+
+</div>
+
+</div>
+
+
+<script src="admin.js"></script>
+
+</body>
+
+</html>

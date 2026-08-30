@@ -1,0 +1,14 @@
+{
+  "name": "number-work-demo",
+  "version": "1.0.0",
+  "description": "Number Work College Demo",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "mongoose": "^8.18.0"
+  }
+}

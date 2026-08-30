@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Number Work</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    font-family: Arial, sans-serif;
+
+    background: #f3f4f6;
+
+    margin: 0;
+
+    padding: 20px;
+
+    color: #111827;
+}
+
+
+.container {
+
+    max-width: 700px;
+
+    margin: auto;
+}
+
+
+.header {
+
+    background: #111827;
+
+    color: white;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    margin-bottom: 20px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+
+.header h1 {
+
+    margin: 0;
+
+    font-size: 24px;
+}
+
+
+.logout {
+
+    background: #dc2626;
+
+    color: white;
+
+    border: none;
+
+    padding: 9px 14px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+}
+
+
+.card {
+
+    background: white;
+
+    padding: 20px;
+
+    margin-bottom: 18px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 4px 15px #0001;
+}
+
+
+.card h2 {
+
+    margin-top: 0;
+}
+
+
+.balance {
+
+    font-size: 35px;
+
+    font-weight: bold;
+
+    margin-top: 10px;
+}
+
+
+.stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 12px;
+}
+
+
+.stat {
+
+    background: #f9fafb;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+
+.stat strong {
+
+    display: block;
+
+    font-size: 22px;
+
+    margin-top: 5px;
+}
+
+
+.referral {
+
+    background: #eef2ff;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    margin-top: 15px;
+}
+
+
+.referral-code {
+
+    font-size: 24px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    margin-top: 5px;
+}
+
+
+#numbers {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 8px;
+
+    margin: 15px 0;
+}
+
+
+.number {
+
+    background: #111827;
+
+    color: white;
+
+    padding: 15px 5px;
+
+    text-align: center;
+
+    border-radius: 8px;
+
+    font-size: 20px;
+
+    font-weight: bold;
+}
+
+
+.inputs {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 8px;
+}
+
+
+.inputs input {
+
+    width: 100%;
+
+    padding: 12px 5px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    text-align: center;
+
+    font-size: 16px;
+}
+
+
+input,
+select {
+
+    width: 100%;
+
+    padding: 12px;
+
+    margin-top: 8px;
+
+    margin-bottom: 10px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+}
+
+
+button {
+
+    padding: 12px 18px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #111827;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    margin-top: 8px;
+}
+
+
+button:hover {
+
+    opacity: 0.9;
+}
+
+
+.withdraw-btn {
+
+    width: 100%;
+
+    background: #2563eb;
+
+    font-size: 16px;
+}
+
+
+.hidden {
+
+    display: none !important;
+}
+
+
+.success {
+
+    color: #15803d;
+
+    font-weight: bold;
+
+    margin-top: 10px;
+}
+
+
+.error {
+
+    color: #dc2626;
+
+    font-weight: bold;
+
+    margin-top: 10px;
+}
+
+
+.pending {
+
+    color: #d97706;
+
+    font-weight: bold;
+
+    margin-top: 10px;
+}
+
+
+.status-box {
+
+    padding: 12px;
+
+    background: #f9fafb;
+
+    border-radius: 8px;
+
+    margin-top: 10px;
+}
+
+
+.note {
+
+    font-size: 13px;
+
+    color: #6b7280;
+
+    line-height: 1.5;
+}
+
+
+.demo-warning {
+
+    background: #fff7ed;
+
+    border: 1px solid #fed7aa;
+
+    padding: 12px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    margin-bottom: 15px;
+}
+
+
+@media (max-width: 500px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .header {
+        padding: 15px;
+    }
+
+    .header h1 {
+        font-size: 20px;
+    }
+
+    #numbers,
+    .inputs {
+        gap: 5px;
+    }
+
+    .number {
+        padding: 12px 2px;
+        font-size: 17px;
+    }
+
+    .inputs input {
+        padding: 10px 2px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<!-- ============================= -->
+<!-- HEADER -->
+<!-- ============================= -->
+
+<div class="header">
+
+    <h1>🔢 Number Work</h1>
+
+    <button
+        class="logout"
+        onclick="logout()">
+
+        Logout
+
+    </button>
+
+</div>
+
+
+<!-- ============================= -->
+<!-- USER BALANCE -->
+<!-- ============================= -->
+
+<div class="card">
+
+    <h2>💰 Your Balance</h2>
+
+    <div class="balance">
+
+        ₹<span id="balance">0</span>
+
+    </div>
+
+</div>
+
+
+<!-- ============================= -->
+<!-- USER STATS -->
+<!-- ============================= -->
+
+<div class="card">
+
+    <h2>📊 Your Statistics</h2>
+
+    <div class="stats">
+
+        <div class="stat">
+
+            Completed Works
+
+            <strong id="works">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="stat">
+
+            Next Work
+
+            <strong id="workNo">
+                1
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="referral">
+
+        <div>
+            🎁 Your Referral Code
+        </div>
+
+        <div
+            id="referralCode"
+            class="referral-code">
+
+            -----
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ============================= -->
+<!-- NUMBER WORK -->
+<!-- ============================= -->
+
+<div class="card">
+
+    <h2>🔢 Number Work</h2>
+
+    <p class="note">
+
+        Enter the 5 numbers shown below.
+        Every correct work adds ₹5 to your demo balance.
+
+    </p>
+
+
+    <div id="numbers">
+
+        <!-- Numbers generated by script.js -->
+
+    </div>
+
+
+    <div class="inputs">
+
+        <input
+            id="n1"
+            type="number"
+            inputmode="numeric"
+            placeholder="1">
+
+        <input
+            id="n2"
+            type="number"
+            inputmode="numeric"
+            placeholder="2">
+
+        <input
+            id="n3"
+            type="number"
+            inputmode="numeric"
+            placeholder="3">
+
+        <input
+            id="n4"
+            type="number"
+            inputmode="numeric"
+            placeholder="4">
+
+        <input
+            id="n5"
+            type="number"
+            inputmode="numeric"
+            placeholder="5">
+
+    </div>
+
+
+    <button
+        onclick="submitWork()">
+
+        Submit Work
+
+    </button>
+
+
+    <p id="workMessage"></p>
+
+</div>
+
+
+<!-- ============================= -->
+<!-- WITHDRAW -->
+<!-- ============================= -->
+
+<div class="card">
+
+    <h2>💸 Withdraw</h2>
+
+    <p class="note">
+
+        Minimum withdrawal balance:
+        <strong>₹50</strong>
+
+    </p>
+
+
+    <button
+        class="withdraw-btn"
+        onclick="openWithdrawal()">
+
+        Withdraw
+
+    </button>
+
+</div>
+
+
+<!-- ============================= -->
+<!-- DEMO VERIFICATION -->
+<!-- ============================= -->
+
+<div
+    id="verification"
+    class="card hidden">
+
+
+    <h2>🔐 Demo Verification</h2>
+
+
+    <div class="demo-warning">
+
+        <strong>College Project Demo</strong>
+
+        <br><br>
+
+        This is a simulated verification system.
+        No real money is transferred.
+
+    </div>
+
+
+    <p>
+
+        One-time Verification Fee:
+
+        <strong>₹50 (Demo)</strong>
+
+    </p>
+
+
+    <label>
+
+        Select Demo Payment ID
+
+    </label>
+
+
+    <select id="demoUpi">
+
+        <option value="demo-verification-1@demo">
+
+            demo-verification-1@demo
+
+        </option>
+
+
+        <option value="demo-verification-2@demo">
+
+            demo-verification-2@demo
+
+        </option>
+
+    </select>
+
+
+    <label>
+
+        Demo Transaction ID
+
+    </label>
+
+
+    <input
+        id="txnId"
+        type="text"
+        maxlength="12"
+        inputmode="numeric"
+        placeholder="Enter 12 digit Demo Txn ID">
+
+
+    <button
+        onclick="submitVerification()">
+
+        Submit Demo Verification
+
+    </button>
+
+
+    <p
+        id="verificationMessage">
+    </p>
+
+</div>
+
+
+<!-- ============================= -->
+<!-- WITHDRAWAL FORM -->
+<!-- ============================= -->
+
+<div
+    id="withdrawBox"
+    class="card hidden">
+
+
+    <h2>💸 Withdrawal Request</h2>
+
+
+    <div class="demo-warning">
+
+        <strong>Demo Withdrawal</strong>
+
+        <br><br>
+
+        This project does not transfer real money.
+        Your withdrawal request will only be sent to
+        the Admin Demo Panel.
+
+    </div>
+
+
+    <label>
+
+        Name
+
+    </label>
+
+
+    <input
+        id="userName"
+        type="text"
+        placeholder="Enter your name">
+
+
+    <label>
+
+        Demo UPI ID
+
+    </label>
+
+
+    <input
+        id="userUPI"
+        type="text"
+        placeholder="example@demo">
+
+
+    <label>
+
+        Withdrawal Amount
+
+    </label>
+
+
+    <input
+        id="withdrawAmount"
+        type="number"
+        min="50"
+        placeholder="Minimum ₹50">
+
+
+    <button
+        onclick="submitWithdrawal()">
+
+        Submit Withdrawal
+
+    </button>
+
+
+    <p
+        id="withdrawMessage">
+    </p>
+
+</div>
+
+
+<!-- ============================= -->
+<!-- STATUS -->
+<!-- ============================= -->
+
+<div class="card">
+
+    <h2>📋 Status</h2>
+
+
+    <div
+        id="status"
+        class="status-box">
+
+        No pending request.
+
+    </div>
+
+</div>
+
+
+</div>
+
+
+<!-- ============================= -->
+<!-- JAVASCRIPT -->
+<!-- ============================= -->
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account - Number Work</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #f8fafc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .signup-card {
+            width: 100%;
+            max-width: 460px;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .logo {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 18px;
+            border-radius: 16px;
+            background: #111827;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        h1 {
+            text-align: center;
+            color: #111827;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        input {
+            width: 100%;
+            height: 52px;
+            padding: 0 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 11px;
+            outline: none;
+            font-size: 15px;
+            background: #fafafa;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #111827;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .referral {
+            position: relative;
+        }
+
+        .referral input {
+            padding-right: 70px;
+        }
+
+        .optional {
+            position: absolute;
+            right: 13px;
+            bottom: 15px;
+            color: #9ca3af;
+            font-size: 12px;
+        }
+
+        button {
+            width: 100%;
+            height: 53px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 11px;
+            background: #111827;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #000000;
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        #signupMessage {
+            text-align: center;
+            margin-top: 17px;
+            font-size: 14px;
+            min-height: 20px;
+        }
+
+        .success {
+            color: #15803d;
+        }
+
+        .error {
+            color: #dc2626;
+        }
+
+        .login-text {
+            text-align: center;
+            margin-top: 24px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .login-text a {
+            color: #111827;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .login-text a:hover {
+            text-decoration: underline;
+        }
+
+        .terms {
+            text-align: center;
+            color: #9ca3af;
+            font-size: 11px;
+            margin-top: 18px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 500px) {
+
+            .signup-card {
+                padding: 27px 20px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="signup-card">
+
+        <div class="logo">
+            NW
+        </div>
+
+        <h1>Create Account</h1>
+
+        <p class="subtitle">
+            Create your Number Work account
+        </p>
+
+        <form id="signupForm">
+
+            <!-- Name -->
+            <div class="form-group">
+
+                <label for="signupName">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="signupName"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Gmail + Phone -->
+            <div class="row">
+
+                <div class="form-group">
+
+                    <label for="signupEmail">
+                        Gmail
+                    </label>
+
+                    <input
+                        type="email"
+                        id="signupEmail"
+                        placeholder="yourname@gmail.com"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="signupPhone">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="signupPhone"
+                        placeholder="10-digit number"
+                        maxlength="10"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- Password -->
+            <div class="form-group">
+
+                <label for="signupPassword">
+                    Create Password
+                </label>
+
+                <input
+                    type="password"
+                    id="signupPassword"
+                    placeholder="Create a strong password"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Referral -->
+            <div class="form-group referral">
+
+                <label for="referralCode">
+                    Referral Code
+                </label>
+
+                <input
+                    type="text"
+                    id="referralCode"
+                    placeholder="Enter 5-digit referral code"
+                    maxlength="5"
+                    inputmode="numeric"
+                >
+
+                <span class="optional">
+                    Optional
+                </span>
+
+            </div>
+
+
+            <!-- Signup -->
+            <button type="submit">
+                Create Account
+            </button>
+
+        </form>
+
+
+        <p id="signupMessage"></p>
+
+
+        <div class="login-text">
+
+            Already have an account?
+            <a href="login.html">
+                Login
+            </a>
+
+        </div>
+
+
+        <div class="terms">
+            By creating an account, you agree to use
+            Number Work responsibly.
+        </div>
+
+    </div>
+
+
+    <script src="auth.js"></script>
+
+</body>
+
+</html>
